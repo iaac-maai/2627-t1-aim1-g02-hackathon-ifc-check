@@ -106,6 +106,7 @@ npm run deploy                                   # uploads public/ and functions
 | `functions/api/predict.js` | Validates the file, calls the model, saves the row in D1, finds the 5 most similar gallery elements |
 | `scripts/build_gallery.py` | Builds `gallery.sql` through the model server's `analyse` API |
 | `gallery.sql` | The similarity gallery (370 embeddings), loaded into D1 |
+| `scripts/build_house.py` | Builds the whole-model check (`public/house/`). Its input `house.ifc` (our Revit house, 7.8 MB) is too big for GitHub: it is on [Hugging Face](https://huggingface.co/iaac-maai/hackathon-team2-ifcnet-gcn/blob/main/house.ifc), and the script downloads it when you run `python 03_app/scripts/build_house.py` without a path |
 | `functions/api/history.js` | The last 20 results |
 | `public/index.html`, `login.html`, `style.css` | The pages |
 

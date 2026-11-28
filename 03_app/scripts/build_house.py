@@ -1,7 +1,11 @@
 """Whole-model check: split a small IFC house into elements and score each one.
 
 Run ONCE on your computer, from the repo root, in the hackathon environment:
-    python 03_app/scripts/build_house.py 03_app/scripts/house.ifc
+    python 03_app/scripts/build_house.py                  # downloads house.ifc from Hugging Face
+    python 03_app/scripts/build_house.py path/to/house.ifc
+
+house.ifc (7.8 MB, the small house we modelled in Revit) is too big for GitHub, so it lives next to the
+model on Hugging Face: https://huggingface.co/iaac-maai/hackathon-team2-ifcnet-gcn/blob/main/house.ifc
 
 It writes, into 03_app/public/house/:
   house.glb          the house as a light 3D file, one node per element ("e0", "e1", ...)
@@ -26,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SERVER = ROOT / "02_model_server"
 APP = ROOT / "03_app"
 OUT = APP / "public" / "house"
+HOUSE_REPO = "iaac-maai/hackathon-team2-ifcnet-gcn"   # Hugging Face model repo that also holds house.ifc
 sys.path.insert(0, str(SERVER))
 
 import ifcopenshell                    # noqa: E402
@@ -80,9 +85,12 @@ def load_gallery():
 
 
 def main():
-    if len(sys.argv) < 2:
-        raise SystemExit("usage: python 03_app/scripts/build_house.py path/to/house.ifc")
-    src = Path(sys.argv[1]).resolve()
+    if len(sys.argv) >= 2:
+        src = Path(sys.argv[1]).resolve()
+    else:
+        from huggingface_hub import hf_hub_download
+        src = Path(hf_hub_download(HOUSE_REPO, "house.ifc"))
+        print("downloaded", src)
     model = ifcopenshell.open(str(src))
     (OUT / "elements").mkdir(parents=True, exist_ok=True)
     for old in (OUT / "elements").glob("*.ifc"):

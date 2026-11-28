@@ -48,3 +48,5 @@ experiments/render_test/renders_stairs/
 
 03_app/public/examples/
 03_app/public/gallery_points.json
+# house model (7.8 MB): on Hugging Face next to the GCN model, downloaded by build_house.py
+03_app/scripts/house.ifc

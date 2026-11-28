@@ -58,6 +58,20 @@ The exact preprocessing settings are stored in `config.json`. Use the same code 
 - **Loss:** symmetric squared Chamfer distance (computed on a fixed subset of 256 points to keep CPU memory low).
 - **Training:** trained on CPU, normal classes only; the best checkpoint is chosen by validation Chamfer distance.
 
+![GCN autoencoder: from an IFC element to a score and a shape vector](gcn_00_network.png)
+
+### Training
+
+Adam (learning rate 1e-3, weight decay 1e-5), batch size 4, 30 epochs on a laptop CPU, 4,434 training graphs from the 18 normal classes (833 for validation). Training and validation loss fall together and stay close, so the model does not overfit; the curve is still going down slowly at epoch 30, so longer training could help. The exported checkpoint is **epoch 29** (lowest validation Chamfer distance, 0.0158).
+
+![Training and validation loss per epoch](gcn_01_training.png)
+
+### Reconstructions
+
+Top: the input points of six test elements. Bottom: what the model rebuilds from the 32-number latent vector. Simple, boxy shapes (door, wall) come back well and score low; the stair is rebuilt as a generic blob and is the only one above the threshold (**FLAG**). The railing is also unseen, but it is a thin, simple shape and still scores below the threshold, which is exactly why recall is low.
+
+![Original vs reconstruction](ifc_06_reconstructions.png)
+
 ## Anomaly score and threshold
 
 - **Score:** squared Chamfer distance between the input points and the reconstruction (first 256 points).
@@ -86,6 +100,14 @@ IFCNet has no licence stated. It is used for non-commercial academic coursework 
 - **P@5** = share of the 5 most similar elements (by latent vector) that have the same IFC class. Baselines: random 0.06; raw point coordinates 0.380.
 
 ![All models compared](summary_all_models.png)
+
+**Anomaly score on the test set.** Left: the score of the normal test elements (blue) and the unseen stairs and railings (orange). Most unseen elements score as low as normal ones; only the tail above the threshold is caught. Right: the ROC curve stays close to the diagonal (AUC 0.53). At the threshold the model flags 22 % of the unusual elements and 5 % of the normal ones.
+
+![Score histogram and ROC curve](gcn_02_scores.png)
+
+**Similarity search.** Four test queries and their 5 nearest test elements by latent vector. The neighbours share the overall proportions (tall and thin, flat, bent) more than the IFC class, which is why P@5 is only 0.39.
+
+![Query elements and their 5 most similar elements](gcn_03_similarity.png)
 
 **What this means.** The graph model works end to end on real IFC geometry, but in this first version it is the **weakest** of our three approaches:
 
@@ -135,6 +157,15 @@ print(client.predict(handle_file("element.ifc"), api_name="/embed"))    # latent
 ## Next steps
 
 A stronger encoder (e.g. DGCNN / EdgeConv), a better decoder, keeping real dimensions, using IFC relations between elements as graph edges, and longer GPU training.
+
+## Files in this repository
+
+| File | What it is |
+|---|---|
+| `model.onnx` | the exported GCN autoencoder (used by the model server) |
+| `config.json` | preprocessing settings, threshold and test metrics |
+| `house.ifc` | small house we modelled in Revit (7.8 MB), used by the app's whole-model check; `03_app/scripts/build_house.py` downloads it |
+| `*.png` | the figures on this card |
 
 ## Authors and AI use
 

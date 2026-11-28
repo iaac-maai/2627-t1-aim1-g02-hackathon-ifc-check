@@ -34,6 +34,8 @@ The **model server** (`02_model_server/`) uses the graph model, because it reads
 3. The first run builds a cache in `data/`; later runs are much faster. The graph notebook converts all IFC files once (about 11 minutes on a laptop CPU).
 
 ## 1. 2D renders (Monday)
+**The Monday notebook is [`notebook/autoencoder.ipynb`](notebook/autoencoder.ipynb)** (2D renders). [`ifcautoencoder.ipynb`](notebook/ifcautoencoder.ipynb) is the Tuesday IFC-graph notebook and does not replace it; [`pointcloud.ipynb`](notebook/pointcloud.ipynb) is the 3D point-cloud experiment.
+
 Same split and seed, 30 epochs. Score = reconstruction error / object pixel mass. Threshold = 95th percentile of the score on normal validation images. P@5 = share of the 5 nearest neighbours (cosine, latent space) with the same IFC class.
 
 | Model | Parameters | Val MSE | Test MSE | ROC AUC | Precision | Recall | P@5 |
@@ -44,6 +46,8 @@ Same split and seed, 30 epochs. Score = reconstruction error / object pixel mass
 | **conv_64** | 593,009 | **0.00055** | **0.00056** | **0.891** | **0.467** | **0.627** | **0.534** |
 
 Similarity baselines: raw pixels P@5 = 0.504, random = 0.063.
+
+> **Note on the re-run (28 November).** The committed `autoencoder.ipynb` was re-run end to end, without errors. It loads the four checkpoints saved in `models/` instead of retraining. These checkpoints come from a different training run (same settings and seed) from the one behind the model we published on Hugging Face (`-ae`, the numbers in the table above). The re-run gives [`comparison.csv`](comparison.csv) and the figures below: conv_64 has ROC AUC 0.890, precision 0.459, recall 0.641, P@5 0.533. All values are within 0.02 of the table. This is the normal variation between two training runs (GPU and CPU nondeterminism), and it changes none of the conclusions.
 
 **Conclusion:** conv_64 is the best model on every measure: ROC AUC 0.89, and it finds 63% of the anomalies. Convolutional models beat dense ones with 7 to 22 times fewer parameters. A bigger latent lowers the reconstruction error a lot but barely changes the AUC. For similarity, conv_64 is only a little better than comparing raw pixels (0.53 vs 0.50).
 
@@ -70,6 +74,16 @@ Each IFC file becomes a graph: IfcOpenShell mesh → 1,024 surface points → un
 - **Why weak:** mean pooling over 1,024 points blurs the shape into one vector, and the MLP decoder cannot rebuild details.
 
 ![IFC elements as graphs](figures/ifc_03_graphs.png)
+
+Figures of the deployed GCN, made from the saved checkpoint by [`src/make_gcn_figures.py`](src/make_gcn_figures.py) (no training): the network ([`src/make_gcn_diagram.py`](src/make_gcn_diagram.py)), the loss per epoch, the score histogram with the ROC curve, and the similarity search. They are explained in the root README, section *The model*.
+
+![GCN network](figures/gcn_00_network.png)
+
+![GCN training and validation loss](figures/gcn_01_training.png)
+
+![GCN score histogram and ROC curve](figures/gcn_02_scores.png)
+
+![GCN similarity search](figures/gcn_03_similarity.png)
 
 ## Models
 | Model | Hugging Face | Used by |

@@ -46,6 +46,8 @@ print(client.predict(handle_file("element.ifc"), api_name="/predict"))
 print(client.predict(handle_file("element.ifc"), api_name="/embed"))
 ```
 
+Or open **[`call_api.ipynb`](call_api.ipynb)**: it sends a real IFC element (a stair from our Revit house) to the live server over plain HTTP, the same way the app does, and prints the score, threshold, verdict and embedding. It is committed with its outputs.
+
 Or run the test script (from the repo root):
 
 ```
