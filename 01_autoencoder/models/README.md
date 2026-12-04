@@ -15,7 +15,7 @@ tags:
 A small convolutional autoencoder that learned what 18 common types of BIM elements look like (IFCNet renders). If it cannot rebuild an element well, the element is **unusual** and a person should check it. Its latent vector also finds the **5 most similar elements**.
 
 Built in the AI Methods I hackathon, Master in AI for Architecture & Business Innovation (MaAI), IAAC, November 2026.
-Code: https://github.com/iaac-maai/hackathon-team2-ifcnet
+Code: https://github.com/iaac-maai/2627-t1-aim1-g02-hackathon-ifc-check
 
 ## Use case
 **BIM Element Checker:** a BIM coordinator uploads a render or screenshot of one element. The model returns a score and a verdict (*typical* or *unusual object, check it*) and the 5 most similar elements from a gallery.
