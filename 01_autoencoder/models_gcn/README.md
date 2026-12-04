@@ -24,7 +24,7 @@ A small **graph autoencoder** that reads the 3D geometry of one IFC building ele
 It works **directly on the IFC geometry**, not on rendered images. Only geometry goes into the model: the IFC class, name and properties are never used as input.
 
 - **Live demo / API:** https://hackathon-team2-ifcnet.onrender.com (free instance: the first request can take about 50 s)
-- **Code:** https://github.com/iaac-maai/hackathon-team2-ifcnet (`01_autoencoder/` for training, `02_model_server/` for the server)
+- **Code:** https://github.com/iaac-maai/2627-t1-aim1-g02-hackathon-ifc-check (`01_autoencoder/` for training, `02_model_server/` for the server)
 - **Course:** AI Methods I hackathon, Master in AI for Architecture (MaAI), IAAC Barcelona, November 2026
 
 ![IFC elements as graphs](ifc_03_graphs.png)

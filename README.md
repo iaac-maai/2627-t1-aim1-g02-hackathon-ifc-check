@@ -1,4 +1,4 @@
-# hackathon-team2-ifcnet: BIM Element Checker
+# 2627-t1-aim1-g02-hackathon-ifc-check: BIM Element Checker
 
 AI Methods I hackathon · IAAC MaAI 2026/27 · 16 to 20 November 2026
 Faculty: Salvador Cantuarias Brañes and Serjoscha Düring
